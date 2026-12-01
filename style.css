@@ -130,9 +130,11 @@ nav a:hover {
 .button {
     display: inline-block;
     padding: 15px 24px;
+    border: none;
     border-radius: 6px;
     font-weight: 700;
     font-size: 14px;
+    cursor: pointer;
 }
 
 .primary {
@@ -164,7 +166,8 @@ nav a:hover {
 .intro h2,
 .trades-section h2,
 .materials-section h2,
-.about-section h2 {
+.about-section h2,
+.calculator-section h2 {
     max-width: 750px;
     font-size: 36px;
     line-height: 1.2;
@@ -176,7 +179,8 @@ nav a:hover {
 .intro > p:not(.eyebrow),
 .trades-section > p:not(.eyebrow),
 .materials-section > p:not(.eyebrow),
-.about-section > p {
+.about-section > p,
+.calculator-section > p:not(.eyebrow) {
     max-width: 700px;
     color: var(--muted);
     font-size: 17px;
@@ -206,6 +210,144 @@ nav a:hover {
 .feature-card p {
     color: var(--muted);
     font-size: 15px;
+}
+
+.card-link {
+    display: inline-block;
+    margin-top: 18px;
+    color: var(--orange);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.card-link:hover {
+    color: var(--navy);
+}
+
+.coming-soon {
+    margin-top: 16px;
+    font-size: 13px !important;
+    font-weight: 700;
+    color: var(--orange) !important;
+}
+
+/* PATIO CALCULATOR */
+
+.calculator-section {
+    padding: 90px 10%;
+    background: var(--light);
+}
+
+.calculator-section > h2,
+.calculator-section > p {
+    margin-bottom: 20px;
+}
+
+.calculator-panel {
+    max-width: 850px;
+    margin-top: 35px;
+    padding: 40px;
+    background: var(--white);
+    border: 1px solid #e6ebef;
+    border-radius: 12px;
+    box-shadow: 0 10px 35px rgba(20, 40, 63, 0.06);
+}
+
+.calculator-panel h3 {
+    color: var(--navy);
+    margin-bottom: 20px;
+}
+
+.calculator-panel h3:not(:first-child) {
+    margin-top: 35px;
+}
+
+.calculator-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    margin-bottom: 25px;
+}
+
+.calculator-fields label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.calculator-fields input,
+.calculator-fields select {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px;
+    border: 1px solid #ccd5dd;
+    border-radius: 6px;
+    background: var(--white);
+    color: var(--text);
+    font: inherit;
+}
+
+.calculator-fields input:focus,
+.calculator-fields select:focus {
+    outline: 2px solid var(--orange);
+    border-color: var(--orange);
+}
+
+.calculator-panel > .button {
+    margin-top: 10px;
+}
+
+.calculator-results {
+    margin-top: 35px;
+    padding: 25px;
+    background: var(--light);
+    border-radius: 8px;
+}
+
+.calculator-results h3 {
+    margin-bottom: 15px;
+}
+
+.calculator-results h4 {
+    color: var(--navy);
+    margin: 22px 0 10px;
+}
+
+.calculator-results p {
+    margin-bottom: 8px;
+    color: var(--muted);
+}
+
+.result-highlight {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px;
+    margin: 20px 0;
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 8px;
+}
+
+.result-highlight strong {
+    color: var(--orange);
+    font-size: 26px;
+}
+
+.calculator-results hr {
+    margin: 22px 0;
+    border: none;
+    border-top: 1px solid #d9e0e6;
+}
+
+.estimate-note {
+    margin: 20px 0;
+    font-size: 13px;
+    line-height: 1.6;
 }
 
 .trades-section {
@@ -239,6 +381,36 @@ footer p {
     color: #bdcbd8;
 }
 
+@media print {
+    .site-header,
+    .hero,
+    .intro,
+    .trades-section,
+    .materials-section,
+    .about-section,
+    footer,
+    .calculator-panel > h3,
+    .calculator-fields,
+    #calculate-patio {
+        display: none !important;
+    }
+
+    .calculator-section {
+        padding: 0;
+        background: white;
+    }
+
+    .calculator-panel {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+    }
+
+    .calculator-results {
+        background: white;
+    }
+}
+
 @media (max-width: 850px) {
     .site-header {
         padding: 20px 6%;
@@ -264,7 +436,8 @@ footer p {
     .intro,
     .trades-section,
     .materials-section,
-    .about-section {
+    .about-section,
+    .calculator-section {
         padding: 65px 7%;
     }
 }
@@ -297,5 +470,18 @@ footer p {
 
     .button {
         text-align: center;
+    }
+
+    .calculator-panel {
+        padding: 22px;
+    }
+
+    .calculator-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .result-highlight {
+        align-items: flex-start;
+        flex-direction: column;
     }
 }
